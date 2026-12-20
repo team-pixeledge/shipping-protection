@@ -26,7 +26,12 @@ export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();
 
   return (
-    <AppProvider apiKey={apiKey}>
+    <AppProvider
+      apiKey={apiKey}
+      // Stay on Polaris 1.x (react-router 4 defaults to Polaris 2 / Admin Next look).
+      // Keep in step with polarisUrl in shopify.server.ts.
+      polarisUrl="https://cdn.shopify.com/shopifycloud/polaris-1.js"
+    >
       <s-app-nav>
         <s-link href="/app" {...({ rel: "home" } as object)}>
           Home

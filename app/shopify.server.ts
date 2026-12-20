@@ -12,6 +12,8 @@ import { ensureShop } from "./lib/shop.server";
 import { PLAN_ORDER, PLANS, planTerms } from "./lib/plan";
 
 const shopify = shopifyApp({
+  // Stay on Polaris 1.x; must match AppProvider's polarisUrl in routes/app.tsx.
+  polarisUrl: "https://cdn.shopify.com/shopifycloud/polaris-1.js",
   apiKey: process.env.SHOPIFY_API_KEY,
   apiSecretKey: process.env.SHOPIFY_API_SECRET || "",
   apiVersion: ApiVersion.October26,
